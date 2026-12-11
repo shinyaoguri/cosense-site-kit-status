@@ -1,31 +1,39 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# cosense-site-kit の外形監視とステータスページ (cosense-site-kit の ADR 0009)
+owner: shinyaoguri
+repo: cosense-site-kit-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  # 名前の日本語は識別子から落ちるので、履歴の置き場を slug で分ける
+  # サイトの 2 件は base 付きの Astro 資産パスが本文に無ければ down にする。
+  # base の取り違え (CSS が当たらない崩れ) と空の応答を、200 のままでも拾うため
+  - name: ドキュメントサイト
+    slug: docs
+    url: https://shinyaoguri.github.io/cosense-site-kit/
+    __dangerous__body_down_if_text_missing: "/cosense-site-kit/_astro/"
+  - name: テンプレートのデモ
+    slug: demo
+    url: https://shinyaoguri.github.io/cosense-theme-default/
+    __dangerous__body_down_if_text_missing: "/cosense-theme-default/_astro/"
+  # データ源。ビルドの失敗が上流由来かを切り分けるため (応答は 410 byte と軽い)
+  - name: Cosense API
+    slug: cosense-api
+    url: https://scrapbox.io/api/projects/cosense-site-kit
+  # 配信元とビルド基盤。GitHub の API は叩かず、公開ステータスだけを見る
+  - name: GitHub
+    slug: github
+    url: https://www.githubstatus.com/api/v2/status.json
+    __dangerous__body_degraded_if_text_missing: '"indicator":"none"'
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
+  baseUrl: /cosense-site-kit-status
   logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  name: cosense-site-kit status
+  introTitle: "**cosense-site-kit** の稼働状況"
+  introMessage: 公式ドキュメントサイト・テンプレートのデモ・データ源の Cosense API・配信とビルドの基盤の GitHub を 5 分ごとに外から確かめています。障害は [Issue](https://github.com/shinyaoguri/cosense-site-kit-status/issues) に記録されます。サイトの中身の異常 (取り込みの警告) はここでは見ていません。
   navbar:
     - title: Status
       href: /
+    - title: ドキュメントサイト
+      href: https://shinyaoguri.github.io/cosense-site-kit/
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
